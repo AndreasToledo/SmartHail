@@ -1,5 +1,16 @@
 # Contrato da avaliação de risco
 
+## Implementação atual: baseline de regras
+
+`IA/front_risk.py` implementa uma referência determinística (`rules-v1`) configurável em `API_confs/settings.json`:
+
+- risco alto quando temperatura local está no limite configurado ou abaixo dele e umidade está no limite alto ou acima;
+- risco moderado quando ambas estão na faixa moderada configurada;
+- caso contrário, risco baixo;
+- risco desconhecido quando a leitura está ausente, incompleta, inválida ou desatualizada.
+
+Os valores padrão são hipóteses para simulação, não limites meteorológicos validados. O sensor usado pela demonstração representa temperatura e umidade no local do veículo; a instalação, posição, calibração e tipo de sensor reais ainda precisam ser especificados.
+
 ## Papel do componente
 
 A avaliação de risco recebe registros meteorológicos normalizados e produz uma estimativa rastreável. Ela não envia comandos ao dispositivo. Uma regra determinística será usada primeiro; um modelo de IA poderá substituir ou complementar a lógica depois de haver dados adequados e avaliação de desempenho.
@@ -36,4 +47,4 @@ A política que converte nível de risco em alerta ou ativação pertence ao com
 - Comparar previsões com ocorrências observadas e documentar métricas e limitações antes de usar a saída em decisões automáticas.
 - Não ativar o dispositivo com base em uma saída sem dados suficientes ou sem uma política de decisão explícita.
 
-Limiares, conjunto de atributos, algoritmo, métricas-alvo e processo de treinamento permanecem em aberto até a coleta e análise de dados representativos.
+Uma IA treinada ainda não foi criada: não há conjunto de dados rotulado ou métricas de validação neste repositório. Limiares definitivos, atributos, algoritmo, métricas-alvo e processo de treinamento permanecem em aberto até a coleta e análise de dados representativos.

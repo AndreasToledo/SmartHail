@@ -142,6 +142,37 @@ Espera-se desenvolver um protótipo capaz de:
 
 Projeto em fase de definição e levantamento de requisitos.
 
+## Demonstração local do MVP
+
+O repositório inclui um fluxo inicial executável com sensor e capa simulados:
+
+```powershell
+python run_demo.py
+python run_demo.py --scenario low-risk
+python run_demo.py --scenario stale
+python run_demo.py --device-behavior fail
+```
+
+O cenário padrão simula risco alto no sensor do veículo e uma confirmação da capa ativada. Os resultados são impressos no terminal e registrados em `data/events.jsonl`, associados por `correlation_id`. Esse arquivo é gerado localmente e não deve ser versionado.
+
+Para consultar a API Open-Meteo, configure coordenadas e execute a opção `--weather`:
+
+```powershell
+$env:SMARTHAIL_LATITUDE = "-23.5505"
+$env:SMARTHAIL_LONGITUDE = "-46.6333"
+python run_demo.py --weather
+```
+
+O MVP não exige chave para essa consulta. Também é possível ajustar o endereço do provedor, timeout e limites provisórios em `API_confs/settings.json` ou pelas variáveis de ambiente documentadas em `API_confs/weather_provider.md`.
+
+O avaliador atual é uma regra de referência explicável, não um modelo de IA treinado. Os limites são provisórios e não devem ser usados para controle de hardware real. A avaliação usa o sensor local para classificar risco; a previsão pode aparecer como contexto, mas não substitui a leitura no veículo nem autoriza ativação por conta própria.
+
+Para executar os testes:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
 ## Observações
 
 A arquitetura, os componentes de hardware, as APIs e os modelos de Inteligência Artificial serão escolhidos após a análise dos requisitos técnicos do produto de proteção veicular e das condições de operação esperadas.

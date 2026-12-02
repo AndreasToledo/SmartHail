@@ -1,0 +1,21 @@
+{
+  "location": {
+    "latitude": null,
+    "longitude": null
+  },
+  "weather_api": {
+    "provider": "open-meteo",
+    "url": "https://api.open-meteo.com/v1/forecast",
+    "timeout_seconds": 10
+  },
+  "sensor_max_age_seconds": 900,
+  "risk_rules": {
+    "frost_temperature_c": 2,
+    "frost_humidity_pct": 80,
+    "moderate_temperature_c": 5,
+    "moderate_humidity_pct": 70
+  },
+  "device": {
+    "device_id": "vehicle-cover-01"
+  }
+}

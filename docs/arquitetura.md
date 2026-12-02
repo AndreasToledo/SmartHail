@@ -62,6 +62,12 @@ Uma execução deve poder ser rastreada desde os dados de entrada até a decisã
 
 Os registros devem permitir auditoria e comparação entre previsão, observação e resultado. O formato e a política de retenção ainda serão definidos; não se escolhe aqui uma tecnologia de banco de dados.
 
+## Implementação inicial
+
+O fluxo executável está disponível com `python run_demo.py`. A configuração fica em `API_confs/settings.json`, o adaptador de previsão usa Open-Meteo quando solicitado com `--weather`, e o registro local é append-only em `data/events.jsonl`. O log é correlacionado por execução; `data/` é ignorado pelo Git.
+
+Os módulos de risco e IoT têm interfaces independentes da orquestração para facilitar trocar a regra por um modelo avaliado e o simulador por um adaptador de hardware.
+
 ## Fora da primeira etapa
 
 - Treinar ou escolher um modelo de IA.

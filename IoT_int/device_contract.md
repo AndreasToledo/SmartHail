@@ -54,4 +54,6 @@ Toda resposta deve referenciar `command_id` e `device_id`, registrar `reported_a
 
 ## Simulador
 
-O simulador deve aceitar cenários configuráveis de sucesso, rejeição, atraso e falha, e emitir confirmações no mesmo formato. Ele deve possibilitar testes repetíveis do fluxo, sem representar segurança ou funcionamento do produto físico.
+`IoT_int/device_simulator.py` implementa o fluxo local de `deploy`, `retract` e `get_status`. A demonstração cobre sucesso e falha do atuador; comandos expirados e IDs repetidos também são tratados. O estado inicial da capa é `retracted`.
+
+O simulador não se comunica com hardware físico e não prova a segurança do produto. A entrada simulada do sensor do veículo está em `IoT_int/sensor_simulator.py`; ela fornece cenários repetíveis de risco baixo, moderado, alto, leitura antiga e leitura incompleta.
