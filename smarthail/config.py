@@ -29,6 +29,8 @@ class Settings:
     moderate_temperature_c: float
     moderate_humidity_pct: float
     device_id: str
+    sensor_adapter: str
+    cover_adapter: str
 
 
 def load_settings(path: Path | str = DEFAULT_CONFIG_PATH) -> Settings:
@@ -45,6 +47,7 @@ def load_settings(path: Path | str = DEFAULT_CONFIG_PATH) -> Settings:
     location = raw.get("location", {})
     risk = raw.get("risk_rules", {})
     device = raw.get("device", {})
+    iot = raw.get("iot", {})
     latitude = _optional_number(
         os.environ.get("SMARTHAIL_LATITUDE", location.get("latitude")),
         "latitude",
@@ -86,6 +89,8 @@ def load_settings(path: Path | str = DEFAULT_CONFIG_PATH) -> Settings:
             risk.get("moderate_humidity_pct", 70), "moderate_humidity_pct", 0, 100
         ),
         device_id=str(device.get("device_id", "vehicle-cover-01")),
+        sensor_adapter=_required_string(iot.get("sensor_adapter", "simulator"), "sensor_adapter"),
+        cover_adapter=_required_string(iot.get("cover_adapter", "simulator"), "cover_adapter"),
     )
     if not settings.weather_api_url.startswith("https://"):
         raise ConfigurationError("weather_api.url deve usar HTTPS.")
@@ -138,3 +143,9 @@ def _bounded_number(value: Any, name: str, minimum: float, maximum: float) -> fl
     if not minimum <= number <= maximum:
         raise ConfigurationError(name + " fora do intervalo permitido.")
     return number
+
+
+def _required_string(value: Any, name: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ConfigurationError(name + " deve ser uma string não vazia.")
+    return value.strip()

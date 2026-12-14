@@ -17,5 +17,9 @@
   },
   "device": {
     "device_id": "vehicle-cover-01"
+  },
+  "iot": {
+    "sensor_adapter": "simulator",
+    "cover_adapter": "simulator"
   }
 }

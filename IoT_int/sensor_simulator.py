@@ -13,6 +13,33 @@ SCENARIOS = ("low-risk", "frost-risk", "moderate-risk", "stale", "missing-humidi
 SENSOR_ID = "vehicle-sensor-01"
 
 
+class SensorSimulator:
+    adapter_id = "simulated-weather-sensor"
+    is_simulated = True
+
+    def __init__(
+        self,
+        scenario: str = "frost-risk",
+        latitude: float = 0,
+        longitude: float = 0,
+    ) -> None:
+        self.latitude = latitude
+        self.longitude = longitude
+        self.set_scenario(scenario)
+
+    def set_scenario(self, scenario: str) -> None:
+        if not isinstance(scenario, str) or scenario not in SCENARIOS:
+            raise ValueError("Cenário de sensor desconhecido: " + str(scenario))
+        self.scenario = scenario
+
+    def read(self) -> dict[str, Any]:
+        return simulate_sensor_reading(
+            self.scenario,
+            latitude=self.latitude,
+            longitude=self.longitude,
+        )
+
+
 def simulate_sensor_reading(
     scenario: str,
     latitude: float = 0,

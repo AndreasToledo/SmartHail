@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#282a28">
+    <meta name="description" content="Acompanhe o clima, o risco e a proteção do seu veículo com o SmartHail.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>SmartHail | Proteção do veículo</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SmartHail início">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SmartHail</span>
+      </a>
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <a href="#clima">Clima</a>
+        <a href="#risco">Risco</a>
+        <a href="#capa">Capa</a>
+        <a href="#historico">Histórico</a>
+      </nav>
+      <div class="connection" id="connection">
+        <span class="connection-dot"></span>
+        <span id="connection-label">Conectando...</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome welcome-panel">
+        <div>
+          <p class="eyebrow">SMART HAIL · PAINEL DO VEÍCULO</p>
+          <h1>Seu carro no radar do clima.</h1>
+          <p class="muted">Acompanhe as condições do veículo, entenda os sinais de risco e veja o estado da proteção em um só lugar.</p>
+        </div>
+        <div class="welcome-actions">
+          <span class="live-label"><span class="live-pulse"></span> Monitoramento</span>
+          <button class="button button-quiet" id="refresh-button" type="button">
+            <span aria-hidden="true">↻</span> Atualizar
+          </button>
+        </div>
+      </section>
+
+      <section class="status-strip" aria-label="Resumo do monitoramento">
+        <div><span class="status-label">Modo</span><strong id="system-mode">—</strong></div>
+        <div><span class="status-label">Sensor</span><strong id="sensor-updated">—</strong></div>
+        <div><span class="status-label">Capa</span><strong id="cover-state">—</strong></div>
+      </section>
+
+      <section class="grid">
+        <article class="card climate-card" id="clima">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">LEITURA LOCAL</p>
+              <h2>Condições no veículo</h2>
+            </div>
+            <span class="chip chip-neutral" id="sensor-source">—</span>
+          </div>
+          <div class="measure-grid">
+            <div class="measure"><span>Temperatura</span><strong id="temperature">—</strong></div>
+            <div class="measure"><span>Umidade relativa</span><strong id="humidity">—</strong></div>
+            <div class="measure"><span>Vento</span><strong id="wind">—</strong></div>
+            <div class="measure"><span>Pressão</span><strong id="pressure">—</strong></div>
+          </div>
+          <p class="note" id="sensor-note">Aguardando uma leitura válida.</p>
+        </article>
+
+        <article class="card risk-card" id="risco">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">AVALIAÇÃO EXPLICÁVEL</p>
+              <h2>Risco de geada</h2>
+            </div>
+            <span class="chip" id="risk-level">—</span>
+          </div>
+          <p class="risk-explanation" id="risk-explanation">Aguardando dados do sensor.</p>
+          <div class="risk-meta">
+            <span id="risk-method">Método: —</span>
+            <span id="risk-time">—</span>
+          </div>
+          <div class="not-supported">
+            Granizo: avaliação ainda não conectada ao sensor de impacto.
+          </div>
+        </article>
+
+        <article class="card cover-card" id="capa">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">DISPOSITIVO</p>
+              <h2>Proteção do veículo</h2>
+            </div>
+            <span class="chip" id="cover-chip">—</span>
+          </div>
+          <p class="muted" id="cover-device">—</p>
+          <div class="actions">
+            <button class="button button-primary" id="deploy-button" type="button">Ativar capa</button>
+            <button class="button button-secondary" id="retract-button" type="button">Recolher capa</button>
+          </div>
+          <p class="note" id="command-result" aria-live="polite">
+            Ações manuais exigem confirmação. O simulador não aciona hardware físico.
+          </p>
+        </article>
+
+        <article class="card weather-card" id="previsao">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">FONTE EXTERNA</p>
+              <h2>Previsão meteorológica</h2>
+            </div>
+            <button class="button button-quiet" id="weather-button" type="button">Consultar API</button>
+          </div>
+          <p id="weather-state" class="muted">A previsão ainda não foi consultada.</p>
+          <div id="forecast-list" class="forecast-list"></div>
+          <p class="note">A previsão é contexto; não substitui a leitura local do veículo.</p>
+        </article>
+      </section>
+
+      <section class="card simulator-panel" id="simulator-panel">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">FERRAMENTA DE TESTE</p>
+            <h2>Simular uma leitura</h2>
+          </div>
+          <span class="chip chip-neutral">Somente no modo simulado</span>
+        </div>
+        <div class="simulator-controls">
+          <label for="scenario-select">Cenário do sensor</label>
+          <select id="scenario-select">
+            <option value="frost-risk">Risco alto de geada</option>
+            <option value="moderate-risk">Risco moderado</option>
+            <option value="low-risk">Risco baixo</option>
+            <option value="stale">Leitura desatualizada</option>
+            <option value="missing-humidity">Umidade ausente</option>
+          </select>
+          <button class="button button-secondary" id="scenario-button" type="button">Aplicar cenário</button>
+        </div>
+      </section>
+
+      <section class="card events-panel" id="historico">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">RASTREABILIDADE</p>
+            <h2>Atividade recente</h2>
+          </div>
+          <button class="button button-quiet" id="events-button" type="button">Atualizar histórico</button>
+        </div>
+        <div id="events-list" class="events-list">
+          <p class="muted">Nenhum evento registrado nesta sessão.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Protótipo SmartHail. Leituras simuladas e regras experimentais não devem controlar um produto real.</p>
+        <p id="last-updated">Última atualização: —</p>
+      </footer>
+      <details class="connection-settings">
+        <summary>Acesso de desenvolvimento pela rede local</summary>
+        <p class="note">Só necessário se o servidor estiver configurado para acesso fora deste computador. Não use esta configuração em redes públicas.</p>
+        <div class="simulator-controls">
+          <label for="api-token">Token da API</label>
+          <input id="api-token" type="password" autocomplete="off" placeholder="Token definido no servidor">
+          <button class="button button-secondary" id="save-token" type="button">Usar nesta sessão</button>
+        </div>
+      </details>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

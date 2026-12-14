@@ -167,6 +167,28 @@ O MVP não exige chave para essa consulta. Também é possível ajustar o endere
 
 O avaliador atual é uma regra de referência explicável, não um modelo de IA treinado. Os limites são provisórios e não devem ser usados para controle de hardware real. A avaliação usa o sensor local para classificar risco; a previsão pode aparecer como contexto, mas não substitui a leitura no veículo nem autoriza ativação por conta própria.
 
+## Aplicativo e API local
+
+O painel web responsivo consome a API local e pode ser aberto no celular durante a demonstração:
+
+```powershell
+python app_server.py
+```
+
+No computador, abra `http://127.0.0.1:8000`. Para testar em um celular na mesma rede confiável, defina um token e exponha o servidor apenas na rede local:
+
+```powershell
+$env:SMARTHAIL_API_TOKEN = "token-local-de-desenvolvimento"
+$env:SMARTHAIL_HOST = "0.0.0.0"
+python app_server.py
+```
+
+Abra `http://IP-LOCAL-DO-COMPUTADOR:8000` no celular e informe o mesmo token em “Acesso de desenvolvimento pela rede local”. O token fica apenas na sessão atual do navegador. Não exponha este servidor de desenvolvimento na internet nem use redes públicas; produção requer autenticação e HTTPS apropriados.
+
+Endpoints iniciais: `GET /api/v1/status`, `GET /api/v1/events`, `POST /api/v1/device/commands`, `POST /api/v1/simulation/scenario` e `POST /api/v1/weather/refresh`. Os comandos de atuação requerem confirmação explícita, expiram e retornam a confirmação do adaptador.
+
+O painel usa os contratos `SensorAdapter` e `CoverAdapter` em `IoT_int/adapters.py`; `IoT_int/adapter_factory.py` seleciona implementações registradas usando `iot.sensor_adapter` e `iot.cover_adapter` em `settings.json`. O modo padrão é simulado e um nome não registrado falha explicitamente, sem cair silenciosamente no simulador. Um adaptador físico para PIC32-BZ6/RNWF02 ainda não foi implementado: ele poderá ser registrado sem alterar os endpoints do aplicativo, depois que o protocolo real de comunicação e as interfaces elétricas forem confirmados. O cálculo atual cobre somente risco de geada; granizo permanece indicado como não conectado até existir leitura de impacto e método de avaliação próprio.
+
 Para executar os testes:
 
 ```powershell

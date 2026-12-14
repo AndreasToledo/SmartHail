@@ -7,6 +7,9 @@ from typing import Any
 
 
 class DeviceSimulator:
+    adapter_id = "simulated-cover-device"
+    is_simulated = True
+
     def __init__(self, device_id: str, behavior: str = "success") -> None:
         if behavior not in {"success", "fail"}:
             raise ValueError("behavior deve ser success ou fail.")
@@ -14,6 +17,15 @@ class DeviceSimulator:
         self.behavior = behavior
         self.state = "retracted"
         self._responses: dict[str, dict[str, Any]] = {}
+
+    def status(self) -> dict[str, Any]:
+        return {
+            "device_id": self.device_id,
+            "adapter_id": self.adapter_id,
+            "is_simulated": self.is_simulated,
+            "device_state": self.state,
+            "reported_at": _utc_now(),
+        }
 
     def execute(self, command: dict[str, Any], now: datetime | None = None) -> dict[str, Any]:
         command_id = command.get("command_id")
